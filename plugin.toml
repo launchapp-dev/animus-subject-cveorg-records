@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-cveorg-records"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "CVE Program record subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-cveorg-records"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "cveorg.record/list",
+  "cveorg.record/get",
+  "cveorg.record/schema",
+  "health/check",
+]
+subject_kinds = ["cveorg.record"]
+
+[[env]]
+key = "CVEORG_CVES"
+description = "Comma-separated CVE ids to query, for example CVE-2021-44228,CVE-2023-34362."
+required = true
+
+[[env]]
+key = "CVEORG_API_URL"
+description = "Optional CVE Services API URL. Defaults to https://cveawg.mitre.org/api/cve."
+required = false
+
+[[env]]
+key = "CVEORG_DETAIL_URL"
+description = "Optional CVE.org detail URL base. Defaults to https://www.cve.org/CVERecord."
+required = false
+
+[[env]]
+key = "CVEORG_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
+
+[[env]]
+key = "CVEORG_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
